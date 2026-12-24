@@ -72,3 +72,8 @@ html.lite:not(.solid) .ghead{background:radial-gradient(50% 120% at 10% -10%,#ff
 @media(max-width:560px){.qcard .pside .check span{display:none}.qcard{grid-template-columns:96px minmax(0,1fr);padding:12px 10px}.frame{width:96px;height:88px}.qopts{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px) and (orientation:landscape){.crowd{transform:scale(.8);transform-origin:50% 100%}}
 @media(orientation:portrait) and (max-height:760px){.pick1 .keys .side{position:static;width:100%;justify-self:stretch}.pick1 .keys .side .btn{min-height:40px;width:100%}.opt{min-height:50px}.pick1 .media img{height:17dvh}}
+
+/* an upright screen used as the projection: two teams side by side, and nothing past the edge */
+.proj{grid-template-columns:minmax(0,1fr)}
+@media(orientation:portrait) and (min-width:600px){.proj .arena[data-n="5"]:not(.focus){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.proj .arena.norank[data-n="5"]:not(.focus)>.panel{grid-column:auto}.proj .arena.norank[data-n="5"]:not(.focus)>.panel:nth-of-type(5){grid-column:1/-1}}
+@media(max-width:1000px){.proj .phead{flex-wrap:wrap;gap:6px 14px;padding:6px 14px}.proj .phead h1{flex:1 1 30px}.proj .phead .brand>.logo{height:32px}.pjoin .seats{min-width:0}}

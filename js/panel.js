@@ -36,6 +36,7 @@ function fitPuzzle(el, mask) {
   };
   for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
   el.style.setProperty('--c', `${(lo * 0.985).toFixed(1)}px`);
+  const wide = Math.max(0, ...[...el.querySelectorAll('.word')].map(x => x.offsetWidth)); if (wide > w - 4) el.style.setProperty('--c', `${Math.max(6, lo * 0.975 * (w - 4) / wide).toFixed(1)}px`);   // building blocks add a little space between them
 }
 const sizes = new ResizeObserver(list => { for (const { target } of list) if (target.dataset.key) fitPuzzle(target, target.dataset.key.split('|')[0]); });
 export const watchPuzzle = el => sizes.observe(el);
